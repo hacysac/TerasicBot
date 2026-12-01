@@ -1,4 +1,5 @@
 #include "MMap.h"
+#include <cstdio>
 
 #define H2F_LW_REGS_BASE ( 0xfc000000 )
 #define H2F_LW_REGS_SPAN ( 0x04000000 )
