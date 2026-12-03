@@ -13,6 +13,11 @@ int main(int argc, char *argv[])
 	cout << "Spider Standup" << endl;	
 	spider.Standup();
 
+	while (true){
+		spider.ColorAction();
+	}
+
+	/*
 	cout << "Waiting for Command..." << endl;
 	bool done = false;
 	while (!done)
@@ -52,6 +57,6 @@ int main(int argc, char *argv[])
 				break;
 		}
 	}
-
+	*/
 	return 0;
 }

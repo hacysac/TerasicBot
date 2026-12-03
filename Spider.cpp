@@ -1,4 +1,5 @@
 #include "SpiderLeg.cpp"
+#include "ColorSensor.cpp"
 
 #define Knee_Up_Base 60
 #define Knee_Down_Base 45
@@ -37,12 +38,12 @@ class Spider {
 	TRIPOD_ID lastStep;
 	DIR lastDir;
 	MMap* _mmio;
+	ColorSensor color_sensor;
 
 public:
 
-	Spider()
+	Spider() : _mmio(new MMap()), color_sensor(_mmio)
 	{
-		_mmio = new MMap();		
 		int szMotorID[] = {
 			/* LEG_RF */ 0, 1, 2,
 			/* LEG_RM */ 3, 4, 5,
@@ -276,4 +277,13 @@ public:
 		lastDir = STOP;
 	}
 
+	void ColorAction(){
+		int color = color_sensor.getColor();
+		if (color == 1){
+			MoveForward(); //TODO: Should be shooting action
+		}
+		if (color == 2){
+			WalkSquare(2);
+		}
+	}
 };
