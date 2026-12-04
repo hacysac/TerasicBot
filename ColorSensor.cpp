@@ -31,7 +31,7 @@ public:
         return -1; //none
     }
     
-	string printColor() {
+	void printColor() {
 		int fullColor = _mmio->RegisterRead(COLOR_SENSOR_BASE);
         int red = fullColor & 0x3FF;
         int green = (fullColor >> 10) & 0x3FF;

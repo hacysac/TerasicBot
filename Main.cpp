@@ -1,5 +1,6 @@
 #include <iostream>
 #include "Spider.cpp"
+#include <unistd.h>
 
 using namespace std;
 
@@ -14,7 +15,9 @@ int main(int argc, char *argv[])
 	spider.Standup();
 
 	while (true){
+		spider.PrintColor();
 		spider.ColorAction();
+		usleep(100000); // 100 ms 
 	}
 
 	/*

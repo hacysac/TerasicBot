@@ -277,6 +277,10 @@ public:
 		lastDir = STOP;
 	}
 
+	void PrintColor(){
+		color_sensor.printColor();
+	}
+
 	void ColorAction(){
 		int color = color_sensor.getColor();
 		if (color == 1){
