@@ -12,7 +12,6 @@ class ColorSensor {
 
 public:
 	ColorSensor(MMap* m) {_mmio = m;}
-    ~ColorSensor() {};
 
     int getColor(){
         int fullColor = _mmio->RegisterRead(COLOR_SENSOR_BASE);
