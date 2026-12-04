@@ -2,7 +2,7 @@
 #include <iostream>
 #include <string>
 
-#define COLOR_SENSOR_BASE ( 0x00000000 ) //TODO
+#define COLOR_SENSOR_BASE ( 0x00000190 ) //TODO
 #define COLOR_THRESHOLD 30 //TODO
 
 using namespace std;
