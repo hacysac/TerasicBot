@@ -1,5 +1,6 @@
 #include "SpiderLeg.cpp"
 #include "ColorSensor.cpp"
+#include "Stepper.cpp"
 
 #define Knee_Up_Base 60
 #define Knee_Down_Base 45
@@ -39,10 +40,11 @@ class Spider {
 	DIR lastDir;
 	MMap* _mmio;
 	ColorSensor color_sensor;
+	Stepper stepper;
 
 public:
 
-	Spider() : _mmio(new MMap()), color_sensor(_mmio)
+	Spider() : _mmio(new MMap()), color_sensor(_mmio), stepper(_mmio)
 	{
 		int szMotorID[] = {
 			/* LEG_RF */ 0, 1, 2,
@@ -277,6 +279,14 @@ public:
 		lastDir = STOP;
 	}
 
+	void Fire() { 
+		stepper.Fire(); 
+	}
+
+	void TestStepper(int steps, int dir) { 
+		stepper.Move(steps, dir); 
+	}
+
 	void PrintColor(){
 		color_sensor.printColor();
 	}
@@ -284,7 +294,7 @@ public:
 	void ColorAction(){
 		int color = color_sensor.getColor();
 		if (color == 1){
-			MoveForward(); //TODO: Should be shooting action
+			stepper.Fire();
 		}
 		if (color == 2){
 			WalkSquare(2);
