@@ -14,11 +14,27 @@ int main(int argc, char *argv[])
 	cout << "Spider Standup" << endl;	
 	spider.Standup();
 
-	while (true){
-		spider.PrintColor();
-		spider.ColorAction();
-		usleep(100000); // 100 ms 
+	char cmd;
+	int steps;
+	while (true) {
+		cout << "\nf = forward, b = back, g = fire, h = home, q = quit: ";
+		cin >> cmd;
+		if (cmd == 'q') break;
+		if (cmd == 'f' || cmd == 'b') {
+			cout << "Steps (2048 = one turn): ";
+			cin >> steps;
+			spider.TestStepper(steps, cmd == 'f' ? 1 : 0);
+		}
+		else if (cmd == 'g') spider.Fire();
+		else if (cmd == 'h') spider.HomeStepper();
 	}
+	return 0;
+
+	// while (true){
+	// 	spider.PrintColor();
+	// 	spider.ColorAction();
+	// 	usleep(100000); // 100 ms 
+	// }
 
 	/*
 	cout << "Waiting for Command..." << endl;

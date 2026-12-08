@@ -287,6 +287,10 @@ public:
 		stepper.Move(steps, dir); 
 	}
 
+	void HomeStepper() { 
+		stepper.Home(); 
+	}
+
 	void PrintColor(){
 		color_sensor.printColor();
 	}
