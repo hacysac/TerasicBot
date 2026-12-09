@@ -1,8 +1,8 @@
 #include "MMap.h"
 #include <iostream>
 
-#define COLOR_SENSOR_BASE ( 0x00000190 ) //TODO
-#define COLOR_THRESHOLD 30 //TODO
+#define COLOR_SENSOR_BASE ( 0x00000190 )
+#define COLOR_THRESHOLD 100
 
 using namespace std;
 

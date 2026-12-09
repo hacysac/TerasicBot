@@ -297,11 +297,14 @@ public:
 
 	void ColorAction(){
 		int color = color_sensor.getColor();
-		if (color == 1){
+		if (color == 0){
 			stepper.Fire();
 		}
+		if (color == 1){
+			MoveForward();
+		}
 		if (color == 2){
-			WalkSquare(2);
+			MoveBackward();
 		}
 	}
 };
